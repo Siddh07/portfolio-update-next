@@ -56,6 +56,7 @@ export const metadata: Metadata = {
         url: "/Images/og-image.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Siddhant Shrestha — Full-Stack Developer Portfolio",
       },
     ],
@@ -86,6 +87,11 @@ export const metadata: Metadata = {
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? {
         google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+      }
+    : undefined,
+  facebook: process.env.NEXT_PUBLIC_FB_APP_ID
+    ? {
+        appId: process.env.NEXT_PUBLIC_FB_APP_ID,
       }
     : undefined,
 };

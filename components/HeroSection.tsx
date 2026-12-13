@@ -192,7 +192,7 @@ export default function HeroSection() {
         {/* Static GPU-cached detailed editorial studio backdrop */}
         <Image
           src={heroBg}
-          alt=""
+          alt="Textured warm taupe cotton-paper and topographic contour background"
           aria-hidden="true"
           fill
           preload

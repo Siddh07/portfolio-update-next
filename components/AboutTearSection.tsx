@@ -51,7 +51,7 @@ export default function AboutTearSection() {
       >
         <Image
           src={pageTear}
-          alt=""
+          alt="Hand-torn paper edge divider transitioning to the About Me section"
           aria-hidden="true"
           preload
           sizes="100vw"
