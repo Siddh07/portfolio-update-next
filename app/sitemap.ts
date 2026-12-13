@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+
+const SITE_URL = "https://www.siddhant-shrestha.com.np";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-12-13");
+
+  return [
+    {
+      url: SITE_URL,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/projects`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+  ];
+}
