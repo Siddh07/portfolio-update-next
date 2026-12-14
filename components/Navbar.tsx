@@ -107,10 +107,41 @@ export default function Navbar() {
     };
   }, [activeId]);
 
+  useEffect(() => {
+    if (!menuOpen) {
+      document.body.style.overflow = "";
+      return;
+    }
+
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [menuOpen]);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
+    document.body.style.overflow = "";
     setMenuOpen(false);
     if (href === "#hero") {
       e.preventDefault();
@@ -130,7 +161,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[min(94vw,780px)] transform-gpu">
+    <>
+      <header className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[min(94vw,780px)] transform-gpu">
       <nav
         aria-label="Primary"
         className="flex items-center justify-between gap-2 bg-[#26221E]/95 text-[#F5F2EC] backdrop-blur-md rounded-full border border-white/[0.07] shadow-[0_10px_28px_rgba(30,27,24,0.22)] px-2.5 sm:px-3.5 py-2"
@@ -199,7 +231,8 @@ export default function Navbar() {
         <div className="flex items-center gap-1.5">
           <Link
             href="/resume"
-            className="bg-[#4B3F34] hover:bg-[#5B4C3F] text-[#E4C79E] rounded-full px-3.5 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C79E]/70"
+            onClick={() => setMenuOpen(false)}
+            className="hidden md:inline-flex bg-[#4B3F34] hover:bg-[#5B4C3F] text-[#E4C79E] rounded-full px-3.5 py-1.5 text-xs font-medium items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C79E]/70"
           >
             <svg
               aria-hidden="true"
@@ -241,59 +274,161 @@ export default function Navbar() {
             type="button"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-nav-overlay"
             onClick={() => setMenuOpen((open) => !open)}
-            className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-full text-[#C8C0B4] hover:bg-white/10 hover:text-[#F5F2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C79E]/70"
+            className="md:hidden inline-flex h-8 w-8 flex-col items-center justify-center gap-[4.5px] rounded-full text-[#C8C0B4] hover:bg-white/10 hover:text-[#F5F2EC] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E4C79E]/70"
           >
-            <svg
+            <span
               aria-hidden="true"
-              viewBox="0 0 18 18"
-              fill="none"
-              className="h-4 w-4"
-            >
-              {menuOpen ? (
-                <path
-                  d="M4.5 4.5 13.5 13.5M13.5 4.5l-9 9"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              ) : (
-                <path
-                  d="M3.5 5.5h11M3.5 9h11M3.5 12.5h11"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              )}
-            </svg>
+              className={`block h-[1.5px] w-4 rounded-full bg-current transition-[transform,opacity] duration-250 ease-out origin-center ${
+                menuOpen ? "translate-y-[6px] rotate-45" : ""
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`block h-[1.5px] w-4 rounded-full bg-current transition-[transform,opacity] duration-200 ease-out ${
+                menuOpen ? "opacity-0 scale-x-50" : "opacity-100"
+              }`}
+            />
+            <span
+              aria-hidden="true"
+              className={`block h-[1.5px] w-4 rounded-full bg-current transition-[transform,opacity] duration-250 ease-out origin-center ${
+                menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+              }`}
+            />
           </button>
         </div>
       </nav>
+      </header>
 
-      {menuOpen && (
-        <div className="md:hidden mt-2 rounded-2xl bg-[#26221E]/95 text-[#F5F2EC] backdrop-blur-md border border-white/[0.07] shadow-[0_12px_28px_rgba(30,27,24,0.28)] p-2">
-          <ul className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`block px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${
-                      isActive
-                        ? "bg-white/14 text-[#F5F2EC]"
-                        : "text-[#C8C0B4] hover:text-[#F5F2EC] hover:bg-white/[0.06]"
-                    }`}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+      {/* Full-Screen Mobile Navigation Overlay */}
+      <div
+        id="mobile-nav-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        className={`fixed inset-0 z-40 md:hidden bg-[#26221E]/[0.97] text-[#F5F2EC] backdrop-blur-xl transition-opacity duration-300 ease-out transform-gpu ${
+          menuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="h-full w-full flex flex-col justify-between px-7 pt-28 pb-10 overflow-y-auto">
+          <div>
+            <nav aria-label="Mobile primary">
+              <ul className="flex flex-col">
+                {NAV_ITEMS.map((item, idx) => {
+                  const isActive = activeId === item.id;
+                  const num = String(idx + 1).padStart(2, "0");
+                  return (
+                    <li
+                      key={item.id}
+                      style={{
+                        transitionDelay: menuOpen ? `${idx * 45}ms` : "0ms",
+                      }}
+                      className={`border-b border-white/[0.08] transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        menuOpen
+                          ? "translate-y-0 opacity-100"
+                          : "translate-y-3.5 opacity-0"
+                      }`}
+                    >
+                      <a
+                        href={item.href}
+                        tabIndex={menuOpen ? 0 : -1}
+                        onClick={(e) => handleNavClick(e, item.href)}
+                        className="group flex items-center justify-between py-4 focus:outline-none"
+                      >
+                        <span className="flex items-baseline gap-4">
+                          <span
+                            className={`text-xs font-medium tabular-nums transition-colors ${
+                              isActive ? "text-[#E4C79E]" : "text-[#8E857A]"
+                            }`}
+                          >
+                            {num}
+                          </span>
+                          <span
+                            className={`text-3xl font-semibold tracking-[-0.025em] transition-colors ${
+                              isActive
+                                ? "text-[#E4C79E]"
+                                : "text-[#F5F2EC] group-hover:text-[#E4C79E]"
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                        </span>
+
+                        <span
+                          aria-hidden="true"
+                          className={`h-2 w-2 rounded-full transition-[transform,opacity] duration-200 ${
+                            isActive
+                              ? "bg-[#E4C79E] scale-100 opacity-100"
+                              : "bg-white/25 scale-75 opacity-0 group-hover:opacity-100"
+                          }`}
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="mt-8">
+              <Link
+                href="/resume"
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={() => {
+                  document.body.style.overflow = "";
+                  setMenuOpen(false);
+                }}
+                className="flex items-center justify-between rounded-2xl bg-[#4B3F34] hover:bg-[#5B4C3F] border border-[#E4C79E]/25 px-5 py-3.5 text-sm font-medium text-[#E4C79E] transition-colors"
+              >
+                <span>Resume</span>
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-white/[0.08] flex flex-col gap-3">
+            <a
+              href="mailto:sidd.hant.1793@gmail.com"
+              tabIndex={menuOpen ? 0 : -1}
+              className="text-sm font-medium text-[#E4C79E] hover:underline w-fit"
+            >
+              sidd.hant.1793@gmail.com
+            </a>
+            <div className="flex flex-wrap items-center gap-5 text-xs text-[#A9A196]">
+              <a
+                href="https://github.com/Siddh07"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={menuOpen ? 0 : -1}
+                className="hover:text-[#F5F2EC] transition-colors"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/siddhant-shrestha-341853198/"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={menuOpen ? 0 : -1}
+                className="hover:text-[#F5F2EC] transition-colors"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://www.instagram.com/siddhant_shrestha_07/"
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={menuOpen ? 0 : -1}
+                className="hover:text-[#F5F2EC] transition-colors"
+              >
+                Instagram ↗
+              </a>
+            </div>
+          </div>
         </div>
-      )}
-    </header>
+      </div>
+    </>
   );
 }
