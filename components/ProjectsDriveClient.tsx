@@ -217,66 +217,66 @@ export default function ProjectsDriveClient() {
     badge?: number;
     icon: React.ReactNode;
   }[] = [
-    {
-      id: "home",
-      label: "Home",
-      icon: (
-        <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
-          <path d="M10.7 2.29a1 1 0 0 0-1.4 0l-6.5 6.2A1 1 0 0 0 3.5 10.2H5v6.3a1 1 0 0 0 1 1h3.25v-4.5h1.5v4.5H14a1 1 0 0 0 1-1v-6.3h1.5a1 1 0 0 0 .7-1.71l-6.5-6.2Z" />
-        </svg>
-      ),
-    },
-    {
-      id: "all",
-      label: "All Projects",
-      badge: ALL_PROJECTS.length,
-      icon: (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
-          <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3.3l1.4 1.6H15.5A1.5 1.5 0 0 1 17 7.1v7.4A1.5 1.5 0 0 1 15.5 16h-11A1.5 1.5 0 0 1 3 14.5v-9Z" />
-        </svg>
-      ),
-    },
-    {
-      id: "demos",
-      label: "Live Demos",
-      badge: liveDemoCount,
-      icon: (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
-          <circle cx="10" cy="10" r="7" />
-          <path d="M3.5 10h13M10 3a10 10 0 0 1 0 14M10 3a10 10 0 0 0 0 14" />
-        </svg>
-      ),
-    },
-    {
-      id: "recent",
-      label: "Recent",
-      icon: (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
-          <circle cx="10" cy="10" r="7" />
-          <path d="M10 6v4.2l2.8 1.6" strokeLinecap="round" />
-        </svg>
-      ),
-    },
-    {
-      id: "starred",
-      label: "Starred",
-      badge: starredIds.size,
-      icon: (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
-          <path d="M10 2.5l2.32 4.7 5.18.75-3.75 3.66.89 5.16L10 14.33l-4.64 2.44.89-5.16L2.5 7.95l5.18-.75L10 2.5z" />
-        </svg>
-      ),
-    },
-  ];
+      {
+        id: "home",
+        label: "Home",
+        icon: (
+          <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">
+            <path d="M10.7 2.29a1 1 0 0 0-1.4 0l-6.5 6.2A1 1 0 0 0 3.5 10.2H5v6.3a1 1 0 0 0 1 1h3.25v-4.5h1.5v4.5H14a1 1 0 0 0 1-1v-6.3h1.5a1 1 0 0 0 .7-1.71l-6.5-6.2Z" />
+          </svg>
+        ),
+      },
+      {
+        id: "all",
+        label: "All Projects",
+        badge: ALL_PROJECTS.length,
+        icon: (
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
+            <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3.3l1.4 1.6H15.5A1.5 1.5 0 0 1 17 7.1v7.4A1.5 1.5 0 0 1 15.5 16h-11A1.5 1.5 0 0 1 3 14.5v-9Z" />
+          </svg>
+        ),
+      },
+      {
+        id: "demos",
+        label: "Live Demos",
+        badge: liveDemoCount,
+        icon: (
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M3.5 10h13M10 3a10 10 0 0 1 0 14M10 3a10 10 0 0 0 0 14" />
+          </svg>
+        ),
+      },
+      {
+        id: "recent",
+        label: "Recent",
+        icon: (
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M10 6v4.2l2.8 1.6" strokeLinecap="round" />
+          </svg>
+        ),
+      },
+      {
+        id: "starred",
+        label: "Starred",
+        badge: starredIds.size,
+        icon: (
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4">
+            <path d="M10 2.5l2.32 4.7 5.18.75-3.75 3.66.89 5.16L10 14.33l-4.64 2.44.89-5.16L2.5 7.95l5.18-.75L10 2.5z" />
+          </svg>
+        ),
+      },
+    ];
 
   const sectionTitle =
     activeView === "starred"
       ? "Starred Repositories"
       : activeView === "demos"
-      ? "Live Deployed Projects"
-      : activeView === "recent"
-      ? "Recently Updated"
-      : "All Repositories";
+        ? "Live Deployed Projects"
+        : activeView === "recent"
+          ? "Recently Updated"
+          : "All Repositories";
 
   return (
     <div className="min-h-screen bg-[#F8FAFD] text-[#1F1F1F] flex flex-col lg:flex-row p-3 sm:p-4 gap-4">
@@ -300,7 +300,7 @@ export default function ProjectsDriveClient() {
           </Link>
         </div>
 
-        <nav aria-label="Projects Drive Navigation">
+        <nav aria-label="Projects Navigation">
           <ul className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
             {sidebarItems.map((item) => {
               const isActive = activeView === item.id;
@@ -312,11 +312,10 @@ export default function ProjectsDriveClient() {
                       setActiveView(item.id);
                       if (item.id === "recent") setSortBy("updated");
                     }}
-                    className={`w-full flex items-center justify-between gap-3 rounded-full px-4 py-2 text-[13px] transition-colors ${
-                      isActive
+                    className={`w-full flex items-center justify-between gap-3 rounded-full px-4 py-2 text-[13px] transition-colors ${isActive
                         ? "bg-[#C2E7FF] text-[#001D35] font-medium"
                         : "text-[#444746] hover:bg-[#E9EEF6]"
-                    }`}
+                      }`}
                   >
                     <span className="flex items-center gap-3 whitespace-nowrap">
                       {item.icon}
@@ -324,11 +323,10 @@ export default function ProjectsDriveClient() {
                     </span>
                     {typeof item.badge === "number" && (
                       <span
-                        className={`text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${
-                          isActive
+                        className={`text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${isActive
                             ? "bg-white/60 text-[#001D35]"
                             : "text-[#5F6368]"
-                        }`}
+                          }`}
                       >
                         {item.badge}
                       </span>
@@ -372,11 +370,10 @@ export default function ProjectsDriveClient() {
                   onClick={() =>
                     setLanguageFilter(active ? "all" : entry.lang)
                   }
-                  className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] transition-colors ${
-                    active
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] transition-colors ${active
                       ? "bg-[#C2E7FF] text-[#001D35] font-medium"
                       : "bg-[#F0F4F9] text-[#444746] hover:bg-[#E1E9F4]"
-                  }`}
+                    }`}
                 >
                   <span
                     className={`h-2 w-2 rounded-full ${LANGUAGE_STYLES[entry.lang].bar}`}
@@ -421,11 +418,10 @@ export default function ProjectsDriveClient() {
             aria-label="Toggle project details"
             aria-pressed={inspectorOpen}
             title="View details"
-            className={`absolute right-0 h-9 w-9 rounded-full inline-flex items-center justify-center transition-colors ${
-              inspectorOpen
+            className={`absolute right-0 h-9 w-9 rounded-full inline-flex items-center justify-center transition-colors ${inspectorOpen
                 ? "bg-[#C2E7FF] text-[#001D35]"
                 : "text-[#444746] hover:bg-[#F0F4F9]"
-            }`}
+              }`}
           >
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">
               <circle cx="10" cy="10" r="7.5" />
@@ -489,11 +485,10 @@ export default function ProjectsDriveClient() {
           <button
             type="button"
             onClick={() => setOnlyLiveDemos((v) => !v)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${
-              onlyLiveDemos
+            className={`rounded-lg px-3 py-1.5 text-xs font-medium border transition-colors ${onlyLiveDemos
                 ? "bg-[#C2E7FF] border-transparent text-[#001D35]"
                 : "bg-white border-[#747775]/40 text-[#444746] hover:bg-[#F0F4F9]"
-            }`}
+              }`}
           >
             Live Demos
           </button>
@@ -534,9 +529,8 @@ export default function ProjectsDriveClient() {
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
-                className={`h-3.5 w-3.5 transition-transform ${
-                  foldersOpen ? "rotate-0" : "-rotate-90"
-                }`}
+                className={`h-3.5 w-3.5 transition-transform ${foldersOpen ? "rotate-0" : "-rotate-90"
+                  }`}
               >
                 <path
                   d="m4 6 4 4 4-4"
@@ -561,11 +555,10 @@ export default function ProjectsDriveClient() {
                         setSelectedId(project.id);
                         setInspectorOpen(true);
                       }}
-                      className={`rounded-xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer transition-colors ${
-                        isSelected
+                      className={`rounded-xl px-4 py-3 flex items-center justify-between gap-2 cursor-pointer transition-colors ${isSelected
                           ? "bg-[#E8F0FE] ring-1 ring-[#0B57D0]"
                           : "bg-[#F0F4F9] hover:bg-[#E1E9F4]"
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <svg
@@ -631,9 +624,8 @@ export default function ProjectsDriveClient() {
               <svg
                 viewBox="0 0 16 16"
                 fill="none"
-                className={`h-3.5 w-3.5 transition-transform ${
-                  filesOpen ? "rotate-0" : "-rotate-90"
-                }`}
+                className={`h-3.5 w-3.5 transition-transform ${filesOpen ? "rotate-0" : "-rotate-90"
+                  }`}
               >
                 <path
                   d="m4 6 4 4 4-4"
@@ -660,11 +652,10 @@ export default function ProjectsDriveClient() {
                 onClick={() => setLayoutMode("list")}
                 aria-label="List view"
                 aria-pressed={layoutMode === "list"}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs transition-colors ${
-                  layoutMode === "list"
+                className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs transition-colors ${layoutMode === "list"
                     ? "bg-[#C2E7FF] text-[#001D35]"
                     : "bg-white text-[#444746] hover:bg-[#F0F4F9]"
-                }`}
+                  }`}
               >
                 {layoutMode === "list" && (
                   <svg viewBox="0 0 14 14" fill="none" className="h-3.5 w-3.5">
@@ -692,11 +683,10 @@ export default function ProjectsDriveClient() {
                 onClick={() => setLayoutMode("grid")}
                 aria-label="Grid view"
                 aria-pressed={layoutMode === "grid"}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs border-l border-[#747775]/40 transition-colors ${
-                  layoutMode === "grid"
+                className={`inline-flex items-center gap-1 px-3 py-1.5 text-xs border-l border-[#747775]/40 transition-colors ${layoutMode === "grid"
                     ? "bg-[#C2E7FF] text-[#001D35]"
                     : "bg-white text-[#444746] hover:bg-[#F0F4F9]"
-                }`}
+                  }`}
               >
                 {layoutMode === "grid" && (
                   <svg viewBox="0 0 14 14" fill="none" className="h-3.5 w-3.5">
@@ -783,11 +773,10 @@ export default function ProjectsDriveClient() {
                               setSelectedId(project.id);
                               setInspectorOpen(true);
                             }}
-                            className={`border-b border-[#E1E3E1]/80 text-[13px] cursor-pointer transition-colors ${
-                              isSelected
+                            className={`border-b border-[#E1E3E1]/80 text-[13px] cursor-pointer transition-colors ${isSelected
                                 ? "bg-[#E8F0FE]"
                                 : "hover:bg-[#F0F4F9]"
-                            }`}
+                              }`}
                           >
                             <td className="py-2.5 pl-3 pr-4">
                               <div className="flex items-center gap-3 min-w-0">
@@ -884,11 +873,10 @@ export default function ProjectsDriveClient() {
                           setSelectedId(project.id);
                           setInspectorOpen(true);
                         }}
-                        className={`rounded-xl p-3 flex flex-col gap-3 cursor-pointer transition-colors ${
-                          isSelected
+                        className={`rounded-xl p-3 flex flex-col gap-3 cursor-pointer transition-colors ${isSelected
                             ? "bg-[#E8F0FE] ring-1 ring-[#0B57D0]"
                             : "bg-[#F0F4F9] hover:bg-[#E1E9F4]"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">

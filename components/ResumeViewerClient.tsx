@@ -35,28 +35,6 @@ export default function ResumeViewerClient() {
             </svg>
           </Link>
 
-          <span
-            aria-hidden="true"
-            className="h-8 w-8 rounded-md bg-[#188038] inline-flex items-center justify-center shrink-0 shadow-xs"
-          >
-            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 text-white">
-              <rect
-                x="3.5"
-                y="3.5"
-                width="13"
-                height="13"
-                rx="1.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M3.5 8h13M3.5 12h13M9.5 8v8.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              />
-            </svg>
-          </span>
-
           <h1 className="text-lg font-medium text-[#1F1F1F] truncate">
             Resume
           </h1>
@@ -67,23 +45,14 @@ export default function ResumeViewerClient() {
             href="/projects"
             className="hidden sm:inline-flex items-center rounded-full border border-[#747775]/40 bg-white hover:bg-[#EDF2FA] px-3.5 py-1.5 text-xs font-medium text-[#444746] transition-colors"
           >
-            Projects Drive
+            Projects
           </Link>
 
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#C2E7FF] hover:bg-[#A8DAFA] text-[#001D35] px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+            className="inline-flex items-center rounded-full bg-[#C2E7FF] hover:bg-[#A8DAFA] text-[#001D35] px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer"
           >
-            <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
-              <path
-                d="M8 2.5v7.25m0 0L5.25 7M8 9.75 10.75 7M3.25 11.5v1.25a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V11.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
             <span>Print / Save PDF</span>
           </button>
         </div>
@@ -97,25 +66,9 @@ export default function ResumeViewerClient() {
             onClick={handlePrint}
             aria-label="Print resume"
             title="Print / Save as PDF"
-            className="h-7 px-2.5 rounded-full inline-flex items-center gap-1.5 hover:bg-[#DDE5F3] transition-colors cursor-pointer"
+            className="h-7 px-2.5 rounded-full inline-flex items-center hover:bg-[#DDE5F3] transition-colors cursor-pointer"
           >
-            <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
-              <path
-                d="M4.5 5.5V2.75h7V5.5M4.5 11.5H3a1 1 0 0 1-1-1V7a1.5 1.5 0 0 1 1.5-1.5h9A1.5 1.5 0 0 1 14 7v3.5a1 1 0 0 1-1 1h-1.5"
-                stroke="currentColor"
-                strokeWidth="1.3"
-                strokeLinejoin="round"
-              />
-              <rect
-                x="4.5"
-                y="9.25"
-                width="7"
-                height="4"
-                stroke="currentColor"
-                strokeWidth="1.3"
-              />
-            </svg>
-            <span className="hidden sm:inline">Print</span>
+            <span>Print</span>
           </button>
 
           <span aria-hidden="true" className="h-4 w-px bg-[#C4C7C5]" />

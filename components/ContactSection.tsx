@@ -1,35 +1,37 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
-
-const EMAIL = "sidd.hant.1793@gmail.com";
-
-const SOCIAL_LINKS = [
-  {
-    label: "GitHub",
-    href: "https://github.com/Siddh07",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/siddhant-shrestha-341853198/",
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/siddhant_shrestha_07/",
-  },
-] as const;
+import {
+  buildMailtoUrl,
+  CONTACT_EMAIL,
+  CONTACT_LOCATION,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
+  CONTACT_SOCIALS,
+  sendWeb3FormsMessage,
+} from "@/lib/contact";
+import avatarImg from "@/public/Images/Headshot-avatar.webp";
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
+  const [copiedText, setCopiedText] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
-  const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
+  const [botcheck, setBotcheck] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [submitResult, setSubmitResult] = useState<{
+    type: "success" | "error";
+    text: string;
+    fallbackMailto?: string;
+  } | null>(null);
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -37,24 +39,54 @@ export default function ContactSection() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleCopyMessage = async () => {
+    try {
+      const { plainText } = buildMailtoUrl({ name, email, subject, message });
+      await navigator.clipboard.writeText(plainText);
+      setCopiedText(true);
+      setTimeout(() => setCopiedText(false), 2000);
+    } catch {
+      // Fallback ignored in restricted clipboard contexts
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const resolvedSubject = subject.trim() || `Portfolio Inquiry from ${name.trim() || "Visitor"}`;
-    const bodyLines = [
-      name.trim() ? `Name: ${name.trim()}` : "",
-      email.trim() ? `Email: ${email.trim()}` : "",
-      "",
-      message.trim(),
-    ]
-      .filter((line, idx, arr) => line !== "" || (idx > 0 && idx < arr.length - 1))
-      .join("\n");
+    if (isSending) return;
 
-    const mailtoUrl = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      resolvedSubject
-    )}&body=${encodeURIComponent(bodyLines)}`;
+    setIsSending(true);
+    setSubmitResult(null);
 
-    setPreparedMailto(mailtoUrl);
-    window.location.href = mailtoUrl;
+    try {
+      const res = await sendWeb3FormsMessage({
+        name,
+        email,
+        subject,
+        message,
+        botcheck,
+      });
+
+      if (res.ok) {
+        setName("");
+        setEmail("");
+        setSubject("");
+        setMessage("");
+        setBotcheck(false);
+        setSubmitResult({
+          type: "success",
+          text: "Message sent! Thank you for reaching out.",
+        });
+      } else {
+        const { mailtoUrl } = buildMailtoUrl({ name, email, subject, message });
+        setSubmitResult({
+          type: "error",
+          text: res.error ?? "Could not send message right now.",
+          fallbackMailto: mailtoUrl,
+        });
+      }
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -80,10 +112,10 @@ export default function ContactSection() {
                   Primary Email
                 </p>
                 <a
-                  href={`mailto:${EMAIL}`}
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="mt-1 block text-sm sm:text-base font-medium text-[#1E1B18] hover:underline truncate"
                 >
-                  {EMAIL}
+                  {CONTACT_EMAIL}
                 </a>
               </div>
 
@@ -101,13 +133,13 @@ export default function ContactSection() {
                 Phone &amp; Location
               </p>
               <a
-                href="tel:+9779863423816"
+                href={CONTACT_PHONE_HREF}
                 className="mt-1 block text-sm sm:text-base font-medium text-[#1E1B18] hover:underline"
               >
-                +977 9863423816
+                {CONTACT_PHONE_DISPLAY}
               </a>
               <p className="mt-1 text-xs text-[#6E675C]">
-                Kathmandu / Bhaktapur, Nepal
+                {CONTACT_LOCATION}
               </p>
             </div>
           </div>
@@ -117,7 +149,7 @@ export default function ContactSection() {
               Social &amp; Developer Profiles
             </p>
             <div className="mt-3 flex flex-wrap gap-2.5">
-              {SOCIAL_LINKS.map((item) => (
+              {CONTACT_SOCIALS.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
@@ -135,22 +167,44 @@ export default function ContactSection() {
           </div>
         </div>
 
-        {/* Right Column: Warm Editorial Message Composer */}
+        {/* Right Column: Warm Editorial Mail-Preview Composer */}
         <div className="rounded-2xl bg-[#FAF8F4] border border-[#EAE5DC] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-5 border-b border-[#EAE5DC]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE5DC]">
             <h3 className="text-lg font-semibold text-[#1E1B18]">
-              Send a Message
+              Want to send a message
             </h3>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#6E675C]">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#4F772D]"
+
+            <Link
+              href="/contact"
+              className="rounded-full bg-white hover:bg-[#EFECE6] border border-[#EAE5DC] px-3.5 py-1.5 text-xs font-medium text-[#1E1B18] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEB6A7]"
+            >
+              Contact Page
+            </Link>
+          </div>
+
+          <div className="py-3 border-b border-[#EAE5DC] flex items-center gap-2.5 text-xs">
+            <span className="font-medium text-[#9C9383] shrink-0">To</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white border border-[#EAE5DC] pl-1 pr-3 py-1 text-[#1E1B18] min-w-0">
+              <Image
+                src={avatarImg}
+                alt="Siddhant Shrestha"
+                sizes="20px"
+                className="h-5 w-5 rounded-full object-cover shrink-0"
               />
-              Available for new projects
+              <span className="truncate font-medium">{CONTACT_EMAIL}</span>
             </span>
           </div>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <input
+              type="checkbox"
+              name="botcheck"
+              checked={botcheck}
+              onChange={(e) => setBotcheck(e.target.checked)}
+              className="hidden"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
@@ -226,29 +280,45 @@ export default function ContactSection() {
             </div>
 
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <button
-                type="submit"
-                className="rounded-full bg-[#26221E] hover:bg-[#3A342E] text-[#F5F2EC] px-6 py-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEB6A7]"
-              >
-                Prepare Message
-              </button>
-
-              <span className="text-xs text-[#8F877A]">
-                Opens your default mail client
-              </span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="submit"
+                  disabled={isSending}
+                  className="rounded-full bg-[#26221E] hover:bg-[#3A342E] disabled:opacity-60 disabled:cursor-not-allowed text-[#F5F2EC] px-6 py-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEB6A7]"
+                >
+                  {isSending ? "Sending..." : "Send Message"}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyMessage}
+                  className="rounded-full bg-white hover:bg-[#EFECE6] border border-[#EAE5DC] px-4 py-3 text-xs font-medium text-[#1E1B18] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEB6A7]"
+                >
+                  {copiedText ? "Copied Text" : "Copy Text"}
+                </button>
+              </div>
             </div>
 
-            {preparedMailto && (
-              <p className="rounded-xl bg-white border border-[#EAE5DC] px-4 py-3 text-xs text-[#575046]">
-                Email draft prepared. If your mail app didn&apos;t open
-                automatically,{" "}
-                <a
-                  href={preparedMailto}
-                  className="font-medium text-[#1E1B18] underline"
-                >
-                  click here to compose directly
-                </a>
-                .
+            {submitResult && (
+              <p
+                className={`rounded-xl border px-4 py-3 text-xs ${
+                  submitResult.type === "success"
+                    ? "bg-white border-[#4F772D]/35 text-[#2F4B19]"
+                    : "bg-white border-[#B91C1C]/35 text-[#991B1B]"
+                }`}
+              >
+                {submitResult.text}
+                {submitResult.fallbackMailto && (
+                  <>
+                    {" "}
+                    <a
+                      href={submitResult.fallbackMailto}
+                      className="font-medium text-[#1E1B18] underline"
+                    >
+                      Click here to send via your mail app instead
+                    </a>
+                    .
+                  </>
+                )}
               </p>
             )}
           </form>

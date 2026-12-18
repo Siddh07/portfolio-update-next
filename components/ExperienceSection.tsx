@@ -415,23 +415,9 @@ export default function ExperienceSection() {
                         href={cert.verifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-medium text-[#26221E] hover:underline shrink-0"
+                        className="inline-flex items-center font-medium text-[#26221E] hover:underline shrink-0"
                       >
                         <span>Verify</span>
-                        <svg
-                          aria-hidden="true"
-                          viewBox="0 0 14 14"
-                          fill="none"
-                          className="h-3.5 w-3.5"
-                        >
-                          <path
-                            d="M10.5 7.5v3.25a1 1 0 0 1-1 1H3.25a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1H6.5M8.25 2.25h3.5m0 0v3.5m0-3.5L6.5 7.5"
-                            stroke="currentColor"
-                            strokeWidth="1.3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
                       </a>
                     </div>
                   </article>

@@ -132,42 +132,9 @@ export default function AboutTearSection() {
             <div className="mt-7">
               <Link
                 href="/resume"
-                className="inline-flex items-center gap-2 rounded-full bg-[#26221E] hover:bg-[#3A342E] text-[#F5F2EC] px-5 py-2.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEB6A7]"
+                className="inline-flex items-center rounded-full bg-[#26221E] hover:bg-[#3A342E] text-[#F5F2EC] px-5 py-2.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BEB6A7]"
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  className="h-4 w-4 shrink-0"
-                >
-                  <path
-                    d="M4.25 2.25h5.19c.33 0 .65.13.88.37l1.81 1.81c.24.23.37.55.37.88v8.44a1 1 0 0 1-1 1h-7.25a1 1 0 0 1-1-1V3.25a1 1 0 0 1 1-1Z"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M5.75 7.5h4.5M5.75 10h3.25"
-                    stroke="currentColor"
-                    strokeWidth="1.25"
-                    strokeLinecap="round"
-                  />
-                </svg>
                 <span>Resume</span>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  className="h-3 w-3 shrink-0 opacity-80"
-                >
-                  <path
-                    d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
               </Link>
             </div>
           </div>

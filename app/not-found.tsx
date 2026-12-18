@@ -46,17 +46,8 @@ export default function NotFound() {
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 rounded-full bg-[#C2E7FF] hover:bg-[#A8DAFA] text-[#001D35] px-5 py-2.5 text-xs sm:text-sm font-medium transition-colors"
+                className="inline-flex items-center rounded-full bg-[#C2E7FF] hover:bg-[#A8DAFA] text-[#001D35] px-5 py-2.5 text-xs sm:text-sm font-medium transition-colors"
               >
-                <svg viewBox="0 0 16 16" fill="none" className="h-3.5 w-3.5">
-                  <path
-                    d="M12.5 8h-9m0 0L7 4.5M3.5 8 7 11.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
                 <span>Return to Portfolio</span>
               </Link>
 
@@ -64,7 +55,7 @@ export default function NotFound() {
                 href="/projects"
                 className="inline-flex items-center rounded-full bg-[#F0F4F9] hover:bg-[#E1E9F4] text-[#1F1F1F] px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors"
               >
-                Projects Drive
+                Projects
               </Link>
 
               <Link
